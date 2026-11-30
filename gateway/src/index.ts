@@ -13,14 +13,30 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 8080;
 
-const AUTH_SERVICE_URL = process.env.AUTH_SERVICE_URL || 'http://localhost:5001';
-const PRODUCT_SERVICE_URL = process.env.PRODUCT_SERVICE_URL || 'http://localhost:5002';
-const ORDER_SERVICE_URL = process.env.ORDER_SERVICE_URL || 'http://localhost:5003';
-const PAYMENT_SERVICE_URL = process.env.PAYMENT_SERVICE_URL || 'http://localhost:5004';
-const NOTIFICATION_SERVICE_URL = process.env.NOTIFICATION_SERVICE_URL || 'http://localhost:5005';
-const SEARCH_SERVICE_URL = process.env.SEARCH_SERVICE_URL || 'http://localhost:5006';
-const RECOMMENDATION_SERVICE_URL = process.env.RECOMMENDATION_SERVICE_URL || 'http://localhost:5007';
-const REVIEW_SERVICE_URL = process.env.REVIEW_SERVICE_URL || 'http://localhost:5008';
+const normalizeServiceUrl = (url: string | undefined, defaultLocal: string, renderFallback?: string) => {
+  const val = (url || '').trim();
+  if (!val) return defaultLocal;
+  if (renderFallback && (val.includes('shopsphere-search-service') || (process.env.NODE_ENV === 'production' && val === defaultLocal))) {
+    return renderFallback;
+  }
+  if (!val.startsWith('http://') && !val.startsWith('https://')) {
+    return `http://${val}`;
+  }
+  return val;
+};
+
+const AUTH_SERVICE_URL = normalizeServiceUrl(process.env.AUTH_SERVICE_URL, 'http://localhost:5001');
+const PRODUCT_SERVICE_URL = normalizeServiceUrl(process.env.PRODUCT_SERVICE_URL, 'http://localhost:5002');
+const ORDER_SERVICE_URL = normalizeServiceUrl(process.env.ORDER_SERVICE_URL, 'http://localhost:5003');
+const PAYMENT_SERVICE_URL = normalizeServiceUrl(process.env.PAYMENT_SERVICE_URL, 'http://localhost:5004');
+const NOTIFICATION_SERVICE_URL = normalizeServiceUrl(process.env.NOTIFICATION_SERVICE_URL, 'http://localhost:5005');
+const SEARCH_SERVICE_URL = normalizeServiceUrl(
+  process.env.SEARCH_SERVICE_URL,
+  'http://localhost:5006',
+  'https://shopsphere-search-service.onrender.com'
+);
+const RECOMMENDATION_SERVICE_URL = normalizeServiceUrl(process.env.RECOMMENDATION_SERVICE_URL, 'http://localhost:5007');
+const REVIEW_SERVICE_URL = normalizeServiceUrl(process.env.REVIEW_SERVICE_URL, 'http://localhost:5008');
 
 // Global CORS setup
 app.use(
@@ -75,7 +91,8 @@ app.get('/health', async (req: Request, res: Response) => {
   const checkService = async (name: string, url: string) => {
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 2000);
+      const timeoutMs = parseInt(process.env.HEALTH_CHECK_TIMEOUT || '6000', 10);
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
       const response = await fetch(`${url}/health`, { signal: controller.signal });
       clearTimeout(timeoutId);
       if (response.ok) {

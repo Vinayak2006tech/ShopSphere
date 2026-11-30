@@ -48,10 +48,7 @@ services:
           name: shopsphere-notification-service
           property: hostport
       - key: SEARCH_SERVICE_URL
-        fromService:
-          type: pserv
-          name: shopsphere-search-service
-          property: hostport
+        value: https://shopsphere-search-service.onrender.com
       - key: RECOMMENDATION_SERVICE_URL
         fromService:
           type: pserv
