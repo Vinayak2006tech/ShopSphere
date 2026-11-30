@@ -13,6 +13,41 @@ function getAuthHeaders(): HeadersInit {
   return headers;
 }
 
+// Helper for robust response handling
+async function handleResponse<T = any>(res: Response, fallbackError: string): Promise<T> {
+  const contentType = res.headers.get('content-type') || '';
+  let data: any = null;
+
+  if (contentType.includes('application/json')) {
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+  } else {
+    try {
+      const text = await res.text();
+      data = { error: text.trim() };
+    } catch {
+      data = null;
+    }
+  }
+
+  if (!res.ok) {
+    if (res.status === 429) {
+      const msg = data?.error || 'Too Many Requests';
+      throw new Error(
+        msg.includes('Too Many Requests')
+          ? 'The server is temporarily rate-limited or waking up from hibernation on Render. Please wait a moment and try again.'
+          : msg
+      );
+    }
+    throw new Error(data?.error || data?.message || fallbackError);
+  }
+
+  return data?.data !== undefined ? data.data : data;
+}
+
 // 1. Auth API
 export async function registerUser(payload: { email: string; password: string; name: string }) {
   const res = await fetch(`${BASE_URL}/api/auth/register`, {
@@ -20,9 +55,7 @@ export async function registerUser(payload: { email: string; password: string; n
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Registration failed');
-  return data.data;
+  return handleResponse(res, 'Registration failed');
 }
 
 export async function loginUser(payload: { email: string; password: string }) {
@@ -31,18 +64,14 @@ export async function loginUser(payload: { email: string; password: string }) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Login failed');
-  return data.data;
+  return handleResponse(res, 'Login failed');
 }
 
 export async function verifyToken(token: string) {
   const res = await fetch(`${BASE_URL}/api/auth/verify-token`, {
     headers: { Authorization: `Bearer ${token}` },
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Token verification failed');
-  return data.data;
+  return handleResponse(res, 'Token verification failed');
 }
 
 // 2. Product API
@@ -131,18 +160,15 @@ export async function createOrder(payload: {
     headers: getAuthHeaders(),
     body: JSON.stringify(payload),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Order creation failed');
-  return data.data;
+  return handleResponse(res, 'Order creation failed');
 }
 
 export async function fetchUserOrders(): Promise<Order[]> {
   const res = await fetch(`${BASE_URL}/api/orders`, {
     headers: getAuthHeaders(),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Failed to fetch orders');
-  return data.data || [];
+  const data = await handleResponse(res, 'Failed to fetch orders');
+  return data || [];
 }
 
 // 4. Notifications API (for demo previewing)
