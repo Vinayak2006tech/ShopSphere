@@ -39,9 +39,9 @@ export const AuthModal: React.FC = () => {
     }
   };
 
-  const handleQuickDemo = (demoEmail: string, demoName: string) => {
+  const handleQuickDemo = (demoEmail: string, demoName: string, demoPassword = 'Password123!') => {
     setEmail(demoEmail);
-    setPassword('artisan123');
+    setPassword(demoPassword);
     setName(demoName);
   };
 
@@ -142,20 +142,27 @@ export const AuthModal: React.FC = () => {
           {/* Quick Demo Pre-fill */}
           <div className="mt-5 pt-4 border-t border-[#E8E1D6] text-center">
             <span className="text-[11px] text-[#6B6459] block mb-2">Or fill demo credentials:</span>
-            <div className="flex gap-2 justify-center">
+            <div className="flex flex-wrap gap-2 justify-center">
               <button
                 type="button"
-                onClick={() => handleQuickDemo('eleanor@shopsphere.artisan', 'Eleanor Vance')}
+                onClick={() => handleQuickDemo('aarav.sharma@shopsphere.in', 'Aarav Sharma')}
                 className="px-2.5 py-1 text-[11px] text-[#1F1B16] bg-[#FAF7F2] border border-[#E8E1D6] rounded hover:border-[#1F1B16]"
               >
-                Eleanor (Customer)
+                Aarav (Customer)
               </button>
               <button
                 type="button"
-                onClick={() => handleQuickDemo('marcus@shopsphere.artisan', 'Marcus Aurel')}
+                onClick={() => handleQuickDemo('curator.india@shopsphere.in', 'Vikramaditya Roy')}
                 className="px-2.5 py-1 text-[11px] text-[#1F1B16] bg-[#FAF7F2] border border-[#E8E1D6] rounded hover:border-[#1F1B16]"
               >
-                Marcus (Curator)
+                Vikram (Curator)
+              </button>
+              <button
+                type="button"
+                onClick={() => handleQuickDemo('eleanor@shopsphere.artisan', 'Eleanor Vance', 'artisan123')}
+                className="px-2.5 py-1 text-[11px] text-[#6B6459] bg-[#FAF7F2] border border-[#E8E1D6] rounded hover:border-[#1F1B16]"
+              >
+                Eleanor (Demo)
               </button>
             </div>
           </div>

@@ -108,11 +108,11 @@ export const Hero: React.FC<HeroProps> = ({ featuredProduct, onExplore }) => {
                         {featuredProduct?.editorialTag || 'Curator’s Choice'}
                       </span>
                       <h4 className="font-serif text-base font-medium text-[#1F1B16]">
-                        {featuredProduct?.name || 'Terracotta Hand-Thrown Pourer'}
+                        {featuredProduct?.name || 'Jaipur Blue Pottery Floral Vase'}
                       </h4>
                     </div>
                     <span className="font-serif text-lg text-[#1F1B16]">
-                      ${featuredProduct?.price || 68}
+                      ${featuredProduct?.price || 84}
                     </span>
                   </div>
                 </div>

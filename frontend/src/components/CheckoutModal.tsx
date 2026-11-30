@@ -13,13 +13,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ onSuccess }) => {
   const { items, subtotal, isCheckoutOpen, closeCheckout, clearCart } = useCart();
   const { user, openAuthModal } = useAuth();
 
-  const [customerName, setCustomerName] = useState(user?.name || 'Eleanor Vance');
-  const [customerEmail, setCustomerEmail] = useState(user?.email || 'eleanor@shopsphere.artisan');
-  const [street, setStreet] = useState('742 Evergreen Terrace');
-  const [city, setCity] = useState('Portland');
-  const [state, setState] = useState('OR');
-  const [postalCode, setPostalCode] = useState('97201');
-  const [country, setCountry] = useState('United States');
+  const [customerName, setCustomerName] = useState(user?.name || 'Aarav Sharma');
+  const [customerEmail, setCustomerEmail] = useState(user?.email || 'aarav.sharma@shopsphere.in');
+  const [street, setStreet] = useState('42, Heritage Craft Lane, Indiranagar');
+  const [city, setCity] = useState('Bengaluru');
+  const [state, setState] = useState('Karnataka');
+  const [postalCode, setPostalCode] = useState('560038');
+  const [country, setCountry] = useState('India');
 
   // Simulated Payment Card
   const [cardNumber, setCardNumber] = useState('4242 •••• •••• 4242');
