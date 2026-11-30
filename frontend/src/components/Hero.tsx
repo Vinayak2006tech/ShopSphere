@@ -71,8 +71,8 @@ export const Hero: React.FC<HeroProps> = ({ featuredProduct, onExplore }) => {
                   onClick={() => addItem(featuredProduct)}
                   className="btn-secondary px-5 py-3 text-sm gap-2 bg-white/80 backdrop-blur-sm"
                 >
-                  <span>Quick add: {featuredProduct.name.split(' ')[0]} Pourer</span>
-                  <span className="text-[#6B6459] font-medium">${featuredProduct.price}</span>
+                  <span>Quick add: {featuredProduct.name.split(' ')[0]}</span>
+                  <span className="text-[#6B6459] font-medium">₹{featuredProduct.price}</span>
                 </button>
               )}
             </div>
@@ -95,7 +95,7 @@ export const Hero: React.FC<HeroProps> = ({ featuredProduct, onExplore }) => {
                       featuredProduct?.images?.[0] ||
                       'https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=1000&q=80'
                     }
-                    alt={featuredProduct?.name || 'Artisanal Pourer'}
+                    alt={featuredProduct?.name || 'Artisanal Craft'}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 </div>
@@ -112,7 +112,7 @@ export const Hero: React.FC<HeroProps> = ({ featuredProduct, onExplore }) => {
                       </h4>
                     </div>
                     <span className="font-serif text-lg text-[#1F1B16]">
-                      ${featuredProduct?.price || 84}
+                      ₹{featuredProduct?.price || 84}
                     </span>
                   </div>
                 </div>

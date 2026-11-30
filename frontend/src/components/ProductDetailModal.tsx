@@ -152,7 +152,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                 {product.name}
               </h2>
               <div className="font-serif text-2xl text-[#1F1B16] mt-2">
-                ${Number(product.price).toFixed(2)}
+                ₹{Number(product.price).toFixed(2)}
               </div>
             </div>
 
@@ -309,7 +309,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                     <span>Added to bag</span>
                   </>
                 ) : (
-                  <span>Add to bag &bull; ${(Number(product.price) * quantity).toFixed(2)}</span>
+                  <span>Add to bag &bull; ₹{(Number(product.price) * quantity).toFixed(2)}</span>
                 )}
               </button>
             </div>

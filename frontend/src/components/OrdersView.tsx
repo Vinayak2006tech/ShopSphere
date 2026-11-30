@@ -148,7 +148,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({ onBackToShopping }) => {
                   <div>
                     <span className="text-[#6B6459] block text-[10px] uppercase tracking-wider">Total</span>
                     <span className="font-serif text-[#1F1B16] font-medium text-sm">
-                      ${Number(order.total_amount).toFixed(2)}
+                      ₹{Number(order.total_amount).toFixed(2)}
                     </span>
                   </div>
                 </div>
@@ -239,7 +239,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({ onBackToShopping }) => {
                       </div>
                     </div>
                     <span className="font-serif text-sm text-[#1F1B16]">
-                      ${(Number(item.price) * Number(item.quantity)).toFixed(2)}
+                      ₹{(Number(item.price) * Number(item.quantity)).toFixed(2)}
                     </span>
                   </div>
                 ))}

@@ -81,7 +81,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, isF
               {product.name}
             </h3>
             <span className="font-serif text-base sm:text-lg text-[#1F1B16] whitespace-nowrap">
-              ${Number(product.price).toFixed(2)}
+              ₹{Number(product.price).toFixed(2)}
             </span>
           </div>
 

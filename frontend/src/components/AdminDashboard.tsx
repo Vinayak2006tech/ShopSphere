@@ -193,7 +193,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
           <div className="p-3 bg-white border border-[#E8E1D6] rounded-md shadow-soft">
             <span className="text-[#6B6459] block text-[10px] uppercase tracking-wider">Inventory Value</span>
-            <span className="font-serif text-xl text-[#1F1B16] font-medium">${inventoryValue.toLocaleString()}</span>
+            <span className="font-serif text-xl text-[#1F1B16] font-medium">₹{inventoryValue.toLocaleString('en-IN')}</span>
             <span className="text-[10px] text-[#3D6B4C] block mt-0.5">&bull; Active wholesale value</span>
           </div>
         </div>
@@ -250,7 +250,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       </div>
                     </td>
                     <td className="py-3 px-3 text-[#6B6459]">{p.category}</td>
-                    <td className="py-3 px-3 font-serif font-medium text-[#1F1B16]">${p.price.toFixed(2)}</td>
+                    <td className="py-3 px-3 font-serif font-medium text-[#1F1B16]">₹{p.price.toFixed(2)}</td>
                     <td className="py-3 px-3 text-[#6B6459]">
                       <span className="text-[#C1440E] font-medium">&starf; {p.rating || 5.0}</span> ({p.reviewsCount || 0})
                     </td>

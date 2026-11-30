@@ -147,7 +147,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ onSuccess }) => {
               <div className="bg-[#FAF7F2] p-4 rounded-md border border-[#E8E1D6] text-xs text-left max-w-md mx-auto space-y-2">
                 <div className="flex justify-between">
                   <span className="text-[#6B6459]">Total Charged:</span>
-                  <span className="font-medium text-[#1F1B16]">${Number(completedOrder.total_amount).toFixed(2)}</span>
+                  <span className="font-medium text-[#1F1B16]">₹{Number(completedOrder.total_amount).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#6B6459]">Status:</span>
@@ -355,17 +355,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ onSuccess }) => {
               <div className="p-3 bg-[#FAF7F2] rounded-md border border-[#E8E1D6] space-y-1.5 text-xs">
                 <div className="flex justify-between text-[#6B6459]">
                   <span>Subtotal</span>
-                  <span>${subtotal.toFixed(2)}</span>
+                  <span>₹{subtotal.toFixed(2)}</span>
                 </div>
                 {appliedPromo && (
                   <div className="flex justify-between text-[#3D6B4C] font-medium">
                     <span>Discount ({appliedPromo.code})</span>
-                    <span>-${discountAmount.toFixed(2)}</span>
+                    <span>-₹{discountAmount.toFixed(2)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-[#1F1B16] font-medium pt-1.5 border-t border-[#E8E1D6]">
                   <span>Total Amount</span>
-                  <span className="font-serif text-sm">${finalTotal.toFixed(2)}</span>
+                  <span className="font-serif text-sm">₹{finalTotal.toFixed(2)}</span>
                 </div>
               </div>
 
@@ -391,7 +391,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ onSuccess }) => {
                     </>
                   ) : (
                     <>
-                      <span>Place Order &bull; ${finalTotal.toFixed(2)}</span>
+                      <span>Place Order &bull; ₹{finalTotal.toFixed(2)}</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}

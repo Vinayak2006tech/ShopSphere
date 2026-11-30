@@ -97,7 +97,7 @@ export const CartDrawer: React.FC = () => {
                         </div>
 
                         <span className="font-serif text-sm text-[#1F1B16]">
-                          ${(Number(product.price) * quantity).toFixed(2)}
+                          ₹{(Number(product.price) * quantity).toFixed(2)}
                         </span>
                       </div>
                     </div>
@@ -113,7 +113,7 @@ export const CartDrawer: React.FC = () => {
               <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between text-[#6B6459]">
                   <span>Subtotal</span>
-                  <span className="text-[#1F1B16] font-medium">${subtotal.toFixed(2)}</span>
+                  <span className="text-[#1F1B16] font-medium">₹{subtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-[#6B6459]">
                   <span>Insured shipping</span>
@@ -121,7 +121,7 @@ export const CartDrawer: React.FC = () => {
                 </div>
                 <div className="flex justify-between text-sm font-serif font-medium text-[#1F1B16] pt-2 border-t border-[#E8E1D6]">
                   <span>Total</span>
-                  <span>${subtotal.toFixed(2)}</span>
+                  <span>₹{subtotal.toFixed(2)}</span>
                 </div>
               </div>
 

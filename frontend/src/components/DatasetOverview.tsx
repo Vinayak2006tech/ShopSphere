@@ -191,7 +191,7 @@ export const DatasetOverview: React.FC<DatasetOverviewProps> = ({
             Average Valuation
           </span>
           <span className="font-serif text-2xl font-bold text-[#C1440E] mt-0.5 block">
-            ${DATASET_STATS.averagePrice}
+            ₹{DATASET_STATS.averagePrice}
           </span>
           <span className="text-[10px] text-[#6B6459] font-mono">
             Mean item rating: ★ {DATASET_STATS.averageRating} / 5.0
@@ -301,7 +301,7 @@ export const DatasetOverview: React.FC<DatasetOverviewProps> = ({
                             <div className="text-[10px] text-[#8C827A] truncate max-w-xs">{item.material}</div>
                           </td>
                           <td className="py-3 px-4 font-mono font-semibold text-[#1F1B16]">
-                            ${item.price.toFixed(2)}
+                            ₹{item.price.toFixed(2)}
                           </td>
                           <td className="py-3 px-4 text-[#6B6459]">
                             <span className="font-mono">{item.stock}</span> units
